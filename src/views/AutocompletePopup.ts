@@ -7,6 +7,7 @@ import {
   prevIndex,
   type Suggestion,
 } from "../utils/autocomplete";
+import { scanVaultSkills } from "../utils/skillScanner";
 
 export class AutocompletePopup {
   private plugin: ClaudeCodePlugin;
@@ -15,10 +16,13 @@ export class AutocompletePopup {
   private selectedIndex = 0;
   private onSelect: (suggestion: Suggestion) => void;
   private visible = false;
+  private skillSuggestions: Suggestion[] = [];
 
   constructor(plugin: ClaudeCodePlugin, onSelect: (suggestion: Suggestion) => void) {
     this.plugin = plugin;
     this.onSelect = onSelect;
+    // Scan vault skills once on construction.
+    this.skillSuggestions = scanVaultSkills(this.plugin.getVaultPath());
   }
 
   // Show the popup with suggestions.
@@ -93,9 +97,10 @@ export class AutocompletePopup {
     }
   }
 
-  // Get matching slash commands.
+  // Get matching slash commands (built-in + vault skills).
   private getCommandSuggestions(query: string): Suggestion[] {
-    return filterCommands(SLASH_COMMANDS, query);
+    const allCommands = [...SLASH_COMMANDS, ...this.skillSuggestions];
+    return filterCommands(allCommands, query);
   }
 
   // Get matching files from vault.
