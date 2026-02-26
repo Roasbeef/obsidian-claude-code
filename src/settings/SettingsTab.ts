@@ -204,6 +204,28 @@ export class ClaudeCodeSettingTab extends PluginSettingTab {
           })
       );
 
+    new Setting(containerEl)
+      .setName("Custom system prompt")
+      .setDesc("Instructions appended to Claude Code's default system prompt. Use this for auto-orientation, persona, or vault-specific behavior.")
+      .addTextArea((text) =>
+        text
+          .setPlaceholder("e.g., Before responding, read self/identity.md and self/goals.md...")
+          .setValue(this.plugin.settings.customSystemPrompt)
+          .onChange(async (value) => {
+            this.plugin.settings.customSystemPrompt = value;
+            await this.plugin.saveSettings();
+          })
+      )
+      .then((setting) => {
+        // Make the textarea larger.
+        const textareaEl = setting.controlEl.querySelector("textarea");
+        if (textareaEl) {
+          textareaEl.rows = 6;
+          textareaEl.style.width = "100%";
+          textareaEl.style.minHeight = "120px";
+        }
+      });
+
     // About Section.
     containerEl.createEl("h3", { text: "About" });
 

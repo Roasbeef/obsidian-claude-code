@@ -26,6 +26,9 @@ export interface ClaudeCodeSettings {
 
   // Agent SDK settings.
   maxTurns: number;
+
+  // Custom system prompt appended to Claude Code's default.
+  customSystemPrompt: string;
 }
 
 // Default settings values.
@@ -40,6 +43,7 @@ export const DEFAULT_SETTINGS: ClaudeCodeSettings = {
   sidebarWidth: 400,
   maxBudgetPerSession: 10.0,
   maxTurns: 50,
+  customSystemPrompt: "",
 };
 
 // Error classification for retry and display logic.
