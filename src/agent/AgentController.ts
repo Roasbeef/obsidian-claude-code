@@ -181,8 +181,12 @@ export class AgentController {
           // Load project settings including CLAUDE.md and skills.
           settingSources: ["project"],
 
-          // Use Claude Code's system prompt and tools.
-          systemPrompt: { type: "preset", preset: "claude_code" },
+          // Use Claude Code's system prompt and tools, with optional custom instructions.
+          systemPrompt: {
+            type: "preset",
+            preset: "claude_code",
+            ...(this.plugin.settings.customSystemPrompt ? { append: this.plugin.settings.customSystemPrompt } : {}),
+          },
           tools: { type: "preset", preset: "claude_code" },
 
           // Add our Obsidian-specific tools.
