@@ -140,11 +140,8 @@ export class ChatInput {
     const atIndex = beforeCursor.lastIndexOf("@");
     if (atIndex !== -1) {
       const afterAt = beforeCursor.slice(atIndex + 1);
-      // Only show if there's no space after @.
-      if (!afterAt.includes(" ")) {
-        this.showAutocomplete("file", afterAt);
-        return;
-      }
+      this.showAutocomplete("file", afterAt);
+      return;
     }
 
     this.autocomplete.hide();

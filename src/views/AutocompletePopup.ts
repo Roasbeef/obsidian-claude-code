@@ -34,8 +34,8 @@ export class AutocompletePopup {
     }
 
     this.selectedIndex = 0;
-    this.visible = true;
     this.render(anchorEl);
+    this.visible = true;
   }
 
   // Hide the popup.
